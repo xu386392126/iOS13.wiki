@@ -17,6 +17,44 @@ DarkMode 主要从两个方面来适配，一是颜色，二是图片，适配�
 iOS 13 之前 UIColor 只能表示一种颜色，从 iOS 13 开始 UIColor 是一个动态的颜色，它可以在 LightMode 和 DarkMode 拥有不同的颜色。
 iOS 13 下 UIColor 增加了很多动态颜色，我们来看下用系统提供的颜色能实现怎么样的效果。
 
+(3)如何自己创建一个动态的 UIColor
+
+上面我们说到系统提供了一些动态的颜色供我们使用，但是在正常开发中，系统提供的颜色肯定是不够用的，所以我们要自己创建动态颜色。
+iOS 13 下 UIColor 增加了一个初始化方法，我们可以用这个初始化方法来创建动态颜色。
+`@available(iOS 13.0, *)`
+`public init(dynamicProvider: @escaping (UITraitCollection) -> UIColor)`
+复制代码这个方法要求传一个闭包进去，当系统从 LightMode 和 DarkMode 之间切换的时候就会触发这个回调。
+这个闭包返回一个 UITraitCollection 类，我们要用这个类的 userInterfaceStyle 属性。
+userInterfaceStyle 是一个枚举，声明如下
+`@available(iOS 12.0, *)`
+`public enum UIUserInterfaceStyle : Int {`
+    `case unspecified`
+    `case light`
+    `case dark`
+`}`
+复制代码这个枚举会告诉我们当前是 LightMode or DarkMode
+
+现在我们创建两个 UIColor 并赋值给 view.backgroundColor 和 label，代码如下
+`let backgroundColor = UIColor { (trainCollection) -> UIColor in`
+    `if trainCollection.userInterfaceStyle == .dark {`
+        `return UIColor.black`
+    `} else {`
+        `return UIColor.white`
+    `}`
+`}`
+`view.backgroundColor = backgroundColor`
+
+`let labelColor = UIColor { (trainCollection) -> UIColor in`
+    `if trainCollection.userInterfaceStyle == .dark {`
+        `return UIColor.white`
+    `} else {`
+        `return UIColor.black`
+    `}`
+`}`
+`label.textColor = labelColor`
+复制代码现在，我们做完了动图中背景色和文本颜色的适配，接下来我们看看图片如何适配
+
+
 参考资源：https://developer.apple.com/videos/play/wwdc2019/214/
         https://developer.apple.com/documentation/xcode_release_notes/xcode_11_release_notes?language=objc
 
