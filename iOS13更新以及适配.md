@@ -24,7 +24,7 @@ iOS 13 下 UIColor 增加了很多动态颜色，我们来看下用系统提供�
 
 1、UITextField 的私有属性 _placeholderLabel 被禁止访问了
 
-`[self.textField setValue:self.placeholderColor forKeyPath:@"_placeholderLabel.textColor"];```
+`[self.textField setValue:self.placeholderColor forKeyPath:@"_placeholderLabel.textColor"];`
 
 居然崩溃了，错误信息如下
 
@@ -69,3 +69,7 @@ iOS 13 通过 KVC 方式修改私有属性，有 Crash 风险，谨慎使用！�
 
 6、即将废弃的 LaunchImage
 从 iOS 8 的时候，苹果就引入了 LaunchScreen，我们可以设置 LaunchScreen来作为启动页。当然，现在你还可以使用LaunchImage来设置启动图。不过使用LaunchImage的话，要求我们必须提供各种屏幕尺寸的启动图，来适配各种设备，随着苹果设备尺寸越来越多，这种方式显然不够 Flexible。而使用 LaunchScreen的话，情况会变的很简单， LaunchScreen是支持AutoLayout+SizeClass的，所以适配各种屏幕都不在话下。注意啦⚠️，从2020年4月开始，所有使⽤ iOS13 SDK的 App将必须提供 LaunchScreen，LaunchImage即将退出历史舞台。
+
+**三、使用上新特性**
+
+这篇文章写的挺全面的，https://www.jianshu.com/p/cef65a148830
